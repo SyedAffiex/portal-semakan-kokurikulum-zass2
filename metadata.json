@@ -1,0 +1,5 @@
+{
+  "name": "Portal Semakan Kokurikulum SMK Zainab.v3",
+  "description": "Sistem semakan pendaftaran kokurikulum untuk murid SMK Zainab 2 bagi tahun 2026. Membolehkan murid menyemak maklumat badan uniform, kelab, sukan dan rumah sukan menggunakan No. IC.\n\nSenarai Fungsi:\n1. Pelajar semak maklumat\n2. Admin semak senarai maklumat pelajar",
+  "requestFramePermissions": []
+}
