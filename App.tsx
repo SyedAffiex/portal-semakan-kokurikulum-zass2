@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Layout from './components/Layout';
 import AuthScreen from './components/AuthScreen';
 import InfoCard from './components/InfoCard';
@@ -75,27 +76,34 @@ const App: React.FC = () => {
 
   if (!isAuthorized) {
     return (
-      <Layout>
-        <AuthScreen onLogin={handleLogin} error={error} loading={loading} />
-      </Layout>
+      <>
+        <Layout>
+          <AuthScreen onLogin={handleLogin} error={error} loading={loading} />
+        </Layout>
+        <Analytics />
+      </>
     );
   }
 
   if (isAdmin) {
     return (
-      <Layout subtitle="PANEL PENTADBIR">
-        <AdminDashboard 
-          students={data} 
-          onLogout={handleLogout} 
-          onUpdateStudents={handleUpdateStudents} 
-        />
-      </Layout>
+      <>
+        <Layout subtitle="PANEL PENTADBIR">
+          <AdminDashboard 
+            students={data} 
+            onLogout={handleLogout} 
+            onUpdateStudents={handleUpdateStudents} 
+          />
+        </Layout>
+        <Analytics />
+      </>
     );
   }
 
   return (
-    <Layout subtitle={headerSubtitle}>
-      <div className="max-w-5xl mx-auto space-y-8 animate-fadeIn">
+    <>
+      <Layout subtitle={headerSubtitle}>
+        <div className="max-w-5xl mx-auto space-y-8 animate-fadeIn">
         <div className="bg-white p-8 rounded-3xl shadow-xl border border-indigo-50 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-bl-full -mr-16 -mt-16 opacity-50"></div>
           <div className="relative z-10">
@@ -122,6 +130,8 @@ const App: React.FC = () => {
         </div>
       </div>
     </Layout>
+    <Analytics />
+  </>
   );
 };
 
